@@ -18,18 +18,25 @@ CREATE TABLE Book (
     publish_date DATE,
     price DECIMAL(14,0),
     category_id INT NOT NULL,
-    author_name VARCHAR(100) NOT NULL,
     FOREIGN KEY (category_id) REFERENCES Category(category_id) ON DELETE CASCADE
 );
 
 CREATE TABLE BookOrder (
     order_id INT PRIMARY KEY AUTO_INCREMENT,
-    customer_name VARCHAR(200) NOT NULL,
+    customer_name VARCHAR(100) NOT NULL,
     book_id INT NOT NULL,
     order_date DATE DEFAULT (CURRENT_DATE),
-    delivery_date DATE,
-    CONSTRAINT fk_dd CHECK (delivery_date >= order_date)
+    delivery_date DATE
 );
+
+ALTER TABLE BookOrder
+ADD CONSTRAINT fk_dd CHECK (delivery_date >= order_date);
+
+ALTER TABLE Book
+ADD COLUMN author_name VARCHAR(100) NOT NULL;
+
+ALTER TABLE BookOrder 
+MODIFY customer_name VARCHAR(200);
 
 INSERT INTO Category (category_name, description) 
 VALUES 
